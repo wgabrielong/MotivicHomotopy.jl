@@ -44,6 +44,9 @@ the unstable group ``\\text{GW}^u(k)``. The package provides:
   [`global_unstable_A1_degree`](@ref), [`local_unstable_A1_degree`](@ref).
 - **Étale algebras**: [`multiplication_matrix`](@ref),
   [`algebra_trace`](@ref), [`algebra_norm`](@ref), [`transfer_gw`](@ref).
+- **Virtual classes**: [`GWVirtualClass`](@ref) — formal differences in
+  ``\\text{GW}(k)`` — with accessors [`gw_positive_part`](@ref) and
+  [`gw_negative_part`](@ref).
 
 Which arithmetic runs is determined by the base field. Over ``\\mathbb{Q}`` and finite
 fields of odd characteristic everything is computed exactly. **Number
@@ -93,7 +96,8 @@ export GWClass, GWuClass,
     is_anisotropic_form, is_isotropic_form, is_isomorphic_form,
     anisotropic_part, sum_decomposition, sum_decomposition_string,
     global_A1_degree, local_A1_degree, local_algebra_basis,
-    transfer_gw, global_unstable_A1_degree, local_unstable_A1_degree
+    transfer_gw, global_unstable_A1_degree, local_unstable_A1_degree,
+    GWVirtualClass, gw_positive_part, gw_negative_part
 
 # Loaded first: the GW well-definedness check needs the trace form of an étale
 # algebra.
@@ -122,6 +126,7 @@ include("isomorphism.jl")
 include("decomposition.jl")
 include("degrees.jl")
 include("transfer.jl")
+include("gw_virtual_classes.jl")
 include("unstable_degrees.jl")
 
 # The ℂ numerical backend (HomotopyContinuation.jl) adds methods to the degree
