@@ -342,6 +342,9 @@ end
     A, _ = quo(S, ideal(S, [t^2 - 1]))
     beta_etale = diagonal_form(A, A(1))
     @test_throws ErrorException enriched_binomial(beta_etale, 1)
+    # so is an étale algebra as the base of τ_α, for a unit or a zero divisor
+    @test_throws ErrorException gw_tau(A, 1)
+    @test_throws ErrorException gw_tau(A, A(t - 1))
     # non-étale algebra has a degenerate trace form
     B, _ = quo(S, ideal(S, [t^2]))
     @test_throws ErrorException algebra_trace_form(B)

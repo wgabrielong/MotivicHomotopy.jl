@@ -251,6 +251,10 @@ function gw_tau(kk, alpha)
         error("gw_tau requires characteristic not 2")
     c = _coerce_into_or_error(kk, alpha)
     iszero(c) && error("gw_tau requires alpha to be a unit")
+    # the diagonal-form builders accept a finite étale algebra, so nothing below
+    # would refuse one; reject an unsupported base here, as the other enriched
+    # operations do
+    _square_class_rep(kk, c)
     two = _coerce_into_or_error(kk, 2)
     GWVirtualClass(diagonal_form(kk, (2, c)), diagonal_form(kk, (1, two * c)))
 end
