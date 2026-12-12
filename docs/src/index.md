@@ -84,8 +84,9 @@ rationals they are and the computation is exact; see
   [Building and decomposing forms](@ref),
   [Invariants and classification](@ref),
   [Étale algebras and transfer](@ref), [Arithmetic methods](@ref)
-  (Hilbert symbols and valuations), and
-  [Computing A¹-Brouwer degrees](@ref).
+  (Hilbert symbols and valuations),
+  [Computing A¹-Brouwer degrees](@ref), and
+  [Virtual classes and enriched binomial coefficients](@ref).
 - **Internals** — [Koprowski–Rothkegel algorithms](@ref) lists the internal
   functions implementing the algorithms of [KR21], one per numbered
   algorithm, for readers of the source.

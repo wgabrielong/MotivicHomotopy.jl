@@ -29,6 +29,7 @@ makedocs(;
             "Étale algebras and transfer" => "reference/etale.md",
             "Arithmetic methods" => "reference/arithmetic.md",
             "Computing A¹-Brouwer degrees" => "reference/degrees.md",
+            "Virtual classes and enriched binomials" => "reference/enriched.md",
         ],
         "Internals" => [
             "Koprowski–Rothkegel algorithms" => "internals/koprowski_rothkegel.md",

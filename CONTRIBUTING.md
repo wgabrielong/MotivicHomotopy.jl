@@ -51,9 +51,9 @@ To avoid clobbering or silently extending generic functions owned by Oscar or
 Base, the package uses distinct, descriptive names for its own operations rather
 than overloading existing generics. The rule is uniform: the package extends no
 Oscar generic, and the only Base methods it defines are the standard interface
-methods `==`, `hash`, and `show` plus the documented operator aliases `+` and
-`*`, all on the package's own types (`GWClass` / `GWuClass`) — never on foreign
-types.
+methods `==`, `hash`, and `show` plus the documented operator aliases `+`, `-`,
+and `*`, all on the package's own types (`GWClass` / `GWuClass` /
+`GWVirtualClass`) — never on foreign types.
 
 Names used in place of generics that would otherwise collide include
 `algebra_trace`, `algebra_norm`, `form_rank`, `form_signature`, and `gw_matrix`

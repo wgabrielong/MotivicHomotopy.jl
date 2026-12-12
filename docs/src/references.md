@@ -59,6 +59,17 @@ comments.
 - [LW92] D. B. Leep and A. R. Wadsworth, *The Hasse norm theorem mod squares*,
   J. Number Theory 42 (1992), 337–348.
 
+## Enriched binomial coefficients
+
+- [BS] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*.
+- [BW25] E. Brugallé and K. Wickelgren, *A quadratic Abramovich–Bertram
+  formula*, 2025, arXiv:2506.17854.
+- [CW24] C. Chen and K. Wickelgren, *Quadratically enriched binomial
+  coefficients over a finite field*, 2024, arXiv:2412.14277.
+- [PP25] J. Pajwani and A. Pál, *Power structures on the Grothendieck–Witt
+  ring and the motivic Euler characteristic*, Ann. K-Theory 10 (2025), no. 2,
+  123–152.
+
 ## Polynomial systems
 
 - [S02] B. Sturmfels, *Solving Systems of Polynomial Equations*, American

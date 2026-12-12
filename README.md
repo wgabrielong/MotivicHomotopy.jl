@@ -39,12 +39,16 @@ k^×-scalar.
   isotropy predicates, and the isomorphism test `is_isomorphic_form`.
 - **𝔸¹-Brouwer degrees** — local and global, stable and unstable,
   computed via the multivariate Bézoutian bilinear form.
-- **Finite étale algebras** — multiplication matrices, trace and norm, and the
-  transfer map GW(L) → GW(k) along a finite étale extension.
+- **Finite étale algebras** — multiplication matrices, trace and norm, trace
+  forms, and the transfer map GW(L) → GW(k) along a finite étale extension.
 - **Number fields** — forms over a number field K: invariants at the places
   of K (signatures, Hilbert symbols, Hasse invariants, local anisotropic
   dimensions), isometry testing, and the anisotropic part and Witt
   decomposition by the algorithms of Koprowski and Rothkegel.
+- **Enriched binomial coefficients** — virtual Grothendieck–Witt classes, the
+  class τ_α, the Pajwani–Pál operations, and the quadratically enriched
+  binomial coefficients of Brazelton–Spitz, *Operations on G-sets and the
+  Dress map*, §2.
 
 ## Installation
 
