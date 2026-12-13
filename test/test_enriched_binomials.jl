@@ -1,8 +1,8 @@
 # Virtual Grothendieck-Witt classes and the enriched binomial coefficients of
-# Brazelton-Spitz, "Operations on G-sets and the Dress map" [BS], §2.
+# Brazelton-Spitz, "Operations on G-sets and the Dress map" [BS26], §2.
 #
 # Unlike the M2-ported test files, these tests are not ports: expected values
-# come from the statements of [BS] (Prop 2.13, Thms 2.8/2.11/2.14) and from
+# come from the statements of [BS26] (Prop 2.13, Thms 2.8/2.11/2.14) and from
 # hand-checked Grothendieck-Witt arithmetic.
 #
 # The prime 2 enters every formula through τ_α = ⟨2,α⟩ - ⟨1,2α⟩, so the
@@ -110,7 +110,7 @@ end
     @test is_isomorphic_form(vc, diagonal_form(ComplexF64, 1))
 end
 
-@testset "[BS] Notation 2.7 — the class τ_α" begin
+@testset "[BS26] Notation 2.7 — the class τ_α" begin
     t3 = gw_tau(QQ, 3)
     # the parts are literally the defining forms ⟨2,α⟩ and ⟨1,2α⟩
     @test gw_positive_part(t3) == diagonal_form(QQ, (2, 3))
@@ -139,7 +139,7 @@ end
     @test_throws ErrorException gw_tau(GF(2), 1)
 end
 
-@testset "[BS] Theorem 2.8 — aⁿ(⟨α⟩) = ⟨α^(n mod 2)⟩ + C(n,2)τ_α" begin
+@testset "[BS26] Theorem 2.8 — aⁿ(⟨α⟩) = ⟨α^(n mod 2)⟩ + C(n,2)τ_α" begin
     for alpha in (1, 2, 3, 5, -1, -2, 6//5)
         for n in 0:6
             expected = GWVirtualClass(diagonal_form(QQ, isodd(n) ? alpha : 1))
@@ -159,7 +159,7 @@ end
     end
 end
 
-@testset "[BS] Proposition 2.13 — literal 4-periodic table over QQ" begin
+@testset "[BS26] Proposition 2.13 — literal 4-periodic table over QQ" begin
     b3 = diagonal_form(QQ, 3)
     @test enriched_binomial(b3, 0) == GWVirtualClass(diagonal_form(QQ, 1))
     @test enriched_binomial(b3, 1) == GWVirtualClass(b3)
@@ -187,7 +187,7 @@ end
         GWVirtualClass(diagonal_form(QQ, 3))
 end
 
-@testset "[BS] Definition 2.9 — a_t = b_t·a_{t²} in GW(k)" begin
+@testset "[BS26] Definition 2.9 — a_t = b_t·a_{t²} in GW(k)" begin
     # This is the cross-check of the two descriptions of b_t: the implementation
     # evaluates b on rank one by the Prop 2.13 table, while aⁿ comes from the
     # independent closed form of Thm 2.8; the identity relates them exactly as
@@ -243,7 +243,7 @@ end
     end
 end
 
-@testset "[BS] Theorems 2.8/2.11 — Dress compatibility over QQ" begin
+@testset "[BS26] Theorems 2.8/2.11 — Dress compatibility over QQ" begin
     S, (t,) = polynomial_ring(QQ, ["t"])
     # quadratic étale algebras E = QQ[t]/(t² - d), Galois set X = two points
     # swapped by C₂: tr_E ≅ ⟨2,2d⟩; (X choose 2) is a fixed point, so
@@ -283,7 +283,7 @@ end
     @test is_isomorphic_form(enriched_binomial(trE, 4), diagonal_form(QQ, 1))
 end
 
-@testset "[BS] Theorem 2.14 — binomials of F_{q^n}/F_q ([CW24])" begin
+@testset "[BS26] Theorem 2.14 — binomials of F_{q^n}/F_q ([CW24])" begin
     for (q, nmax) in ((3, 5), (5, 5), (7, 4), (9, 3), (13, 4))
         kk = GF(q)
         u = _a_nonsquare(kk)

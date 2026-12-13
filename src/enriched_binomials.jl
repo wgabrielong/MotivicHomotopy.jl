@@ -1,19 +1,19 @@
 # Quadratically enriched binomial coefficients: §2 of Brazelton–Spitz,
-# "Operations on G-sets and the Dress map" [BS], building on the power
+# "Operations on G-sets and the Dress map" [BS26], building on the power
 # structure of Pajwani–Pál [PP25].
 #
 # The operations implemented here:
-#   gw_tau            τ_α = ⟨2,α⟩ - ⟨1,2α⟩                       [BS, Notation 2.7]
+#   gw_tau            τ_α = ⟨2,α⟩ - ⟨1,2α⟩                       [BS26, Notation 2.7]
 #   pajwani_pal_power aⁿ, from a_t(⟨α⟩) = 1/(1-⟨α⟩t) + τ_α t²/(1-t)³
-#                                                                 [BS, Theorem 2.8]
-#   enriched_binomial bⁿ, from b_t = a_t/a_{t²}                   [BS, Definition 2.9]
-#   algebra_trace_form  the trace form of a finite étale algebra  [BS, §2.1]
+#                                                                 [BS26, Theorem 2.8]
+#   enriched_binomial bⁿ, from b_t = a_t/a_{t²}                   [BS26, Definition 2.9]
+#   algebra_trace_form  the trace form of a finite étale algebra  [BS26, §2.1]
 #
 # Both a_t and b_t are pre-λ structures: λ⁰(x) = 1, λ¹(x) = x, and
 # λ_t(x+y) = λ_t(x)λ_t(y) (PL1–PL3), so their values on arbitrary virtual
 # classes are determined by the rank-one values via products and reciprocals
 # of power series. On rank one, bⁿ is evaluated through the eventually
-# 4-periodic closed form of [BS, Proposition 2.13]; the test suite checks it
+# 4-periodic closed form of [BS26, Proposition 2.13]; the test suite checks it
 # against the defining quotient b_t = a_t/a_{t²} coefficient by coefficient
 # (the prime 2 enters through every τ_α, so this equality is tested, not
 # assumed).
@@ -138,7 +138,7 @@ end
 
 # --- rank-one series ----------------------------------------------------------------
 
-# a_t(⟨α⟩) = 1/(1-⟨α⟩t) + τ_α t²/(1-t)³ [BS, Theorem 2.8], expanded:
+# a_t(⟨α⟩) = 1/(1-⟨α⟩t) + τ_α t²/(1-t)³ [BS26, Theorem 2.8], expanded:
 # aⁿ(⟨α⟩) = ⟨α^(n mod 2)⟩ + binomial(n,2)·τ_α, with τ_α = ⟨2,α⟩ - ⟨1,2α⟩.
 # `alpha` must already be a square-class representative.
 function _pp_rank1_series(kk, alpha, N::Int)
@@ -159,7 +159,7 @@ function _pp_rank1_series(kk, alpha, N::Int)
     end
 end
 
-# b_t(⟨α⟩) by the eventually 4-periodic closed form [BS, Proposition 2.13]:
+# b_t(⟨α⟩) by the eventually 4-periodic closed form [BS26, Proposition 2.13]:
 #   b⁰ = 1,   b¹ = ⟨α⟩,   and for n ≥ 2
 #   bⁿ = ⟨2⟩-⟨2α⟩ (n ≡ 2), ⟨2α⟩-⟨2⟩ (n ≡ 3), 1-⟨α⟩ (n ≡ 0), ⟨α⟩-1 (n ≡ 1) mod 4.
 # `alpha` must already be a square-class representative.
@@ -209,7 +209,7 @@ end
     gw_tau(kk, alpha)
 
 The rank-zero virtual class ``τ_α = ⟨2, α⟩ - ⟨1, 2α⟩ ∈ \\text{GW}(k)`` attached to a
-unit ``α`` of the field `kk` ([PP25, §3]; [BS, Notation 2.7]; denoted ``t_α``
+unit ``α`` of the field `kk` ([PP25, §3]; [BS26, Notation 2.7]; denoted ``t_α``
 in [PP25]). The parts of the returned [`GWVirtualClass`](@ref) are literally
 the two defining diagonal forms.
 
@@ -240,7 +240,7 @@ true
 ```
 
 # References
-- [BS] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*.
+- [BS26] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*, 2026. arXiv:2610.23758.
 - [PP25] J. Pajwani and A. Pál, *Power structures on the Grothendieck–Witt ring and the motivic Euler characteristic*, Ann. K-Theory 10 (2025), no. 2, 123–152.
 
 See also [`pajwani_pal_power`](@ref), [`enriched_binomial`](@ref),
@@ -276,7 +276,7 @@ a_t(⟨α⟩) = \\frac{1}{1 - ⟨α⟩t} + τ_α \\frac{t^2}{(1 - t)^3},
 that is, ``a^n(⟨α⟩) = ⟨α^{n \\bmod 2}⟩ + \\binom{n}{2} τ_α`` with ``τ_α`` as in
 [`gw_tau`](@ref). For a finite Galois extension ``L/k`` with group ``G``, the
 Dress map ``A(G) → \\text{GW}(k)`` intertwines symmetric powers of finite ``G``-sets
-with these operations ([BS, Theorem 2.8]): on the trace form of a finite
+with these operations ([BS26, Theorem 2.8]): on the trace form of a finite
 étale algebra ``E`` (see [`algebra_trace_form`](@ref)), ``a^n(\\text{tr}_E)`` is the
 trace form of the ``n``-th symmetric power. Its binomial counterpart is
 [`enriched_binomial`](@ref).
@@ -308,7 +308,7 @@ true
 ```
 
 # References
-- [BS] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*.
+- [BS26] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*, 2026. arXiv:2610.23758.
 - [PP25] J. Pajwani and A. Pál, *Power structures on the Grothendieck–Witt ring and the motivic Euler characteristic*, Ann. K-Theory 10 (2025), no. 2, 123–152.
 
 See also [`enriched_binomial`](@ref), [`gw_tau`](@ref),
@@ -325,7 +325,7 @@ The quadratically enriched binomial coefficient ``b^j(β) ∈ \\text{GW}(k)`` of
 [`GWVirtualClass`](@ref).
 
 The operations ``b^j`` form the pre-λ structure
-``b_t(x) = a_t(x)/a_{t^2}(x)`` on ``\\text{GW}(k)`` of [BS, Definition 2.9], where
+``b_t(x) = a_t(x)/a_{t^2}(x)`` on ``\\text{GW}(k)`` of [BS26, Definition 2.9], where
 ``a_t`` is the Pajwani–Pál structure ([`pajwani_pal_power`](@ref)). They
 extend the quadratically enriched binomial coefficients of
 Brugallé–Wickelgren from trace forms to arbitrary (virtual)
@@ -337,15 +337,15 @@ b^j(\\text{tr}_E) = \\binom{E/k}{j}
 ```
 
 is the trace form of the étale algebra of the ``j``-element-subsets set
-``\\binom{X}{j}`` ([BS, Theorem 2.11]; [BW25]). In particular it depends only
-on the trace form of ``E``, not on ``E`` itself ([BS, Corollary 2.12]), and
+``\\binom{X}{j}`` ([BS26, Theorem 2.11]; [BW25]). In particular it depends only
+on the trace form of ``E``, not on ``E`` itself ([BS26, Corollary 2.12]), and
 over a finite field it recovers the closed formula of Chen–Wickelgren
-([CW24]; [BS, Theorem 2.14]). Over ``\\mathbb{C}`` (every form is determined by its
+([CW24]; [BS26, Theorem 2.14]). Over ``\\mathbb{C}`` (every form is determined by its
 rank) it degenerates to the classical binomial:
 ``b^j`` of a rank-``r`` form has rank ``\\binom{r}{j}``.
 
 On rank-one classes ``b_t`` is evaluated by the eventually 4-periodic closed
-form of [BS, Proposition 2.13],
+form of [BS26, Proposition 2.13],
 
 ```math
 b^n(⟨α⟩) = 1,\\ ⟨α⟩\\ (n = 0, 1),\\qquad
@@ -379,7 +379,7 @@ julia> form_rank(enriched_binomial(hyperbolic_form(Float64, 6), 2))
 ```
 
 # References
-- [BS] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*.
+- [BS26] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*, 2026. arXiv:2610.23758.
 - [BW25] E. Brugallé and K. Wickelgren, *A quadratic Abramovich–Bertram formula*, 2025. arXiv:2506.17854.
 - [CW24] C. Chen and K. Wickelgren, *Quadratically enriched binomial coefficients over a finite field*, 2024. arXiv:2412.14277.
 - [PP25] J. Pajwani and A. Pál, *Power structures on the Grothendieck–Witt ring and the motivic Euler characteristic*, Ann. K-Theory 10 (2025), no. 2, 123–152.
@@ -401,7 +401,7 @@ finite étale over a field — equivalently, if this form is degenerate.
 
 Under the Galois correspondence the trace form is the image of the
 ``G``-set corresponding to ``A`` under the Dress map ``A(G) → \\text{GW}(k)``
-([BS, §2.1]), which makes it the natural input for
+([BS26, §2.1]), which makes it the natural input for
 [`enriched_binomial`](@ref) and [`pajwani_pal_power`](@ref): for example
 ``b^j(\\text{tr}_A)`` is the Brugallé–Wickelgren binomial coefficient
 ``\\binom{A/k}{j}``.
@@ -418,7 +418,7 @@ julia> algebra_trace_form(A)
 ```
 
 # References
-- [BS] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*.
+- [BS26] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*, 2026. arXiv:2610.23758.
 
 See also [`algebra_trace`](@ref), [`transfer_gw`](@ref),
 [`enriched_binomial`](@ref).

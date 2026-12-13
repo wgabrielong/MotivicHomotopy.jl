@@ -61,7 +61,8 @@ comments.
 
 ## Enriched binomial coefficients
 
-- [BS] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*.
+- [BS26] T. Brazelton and B. Spitz, *Operations on G-sets and the Dress map*,
+  2026, arXiv:2610.23758.
 - [BW25] E. Brugallé and K. Wickelgren, *A quadratic Abramovich–Bertram
   formula*, 2025, arXiv:2506.17854.
 - [CW24] C. Chen and K. Wickelgren, *Quadratically enriched binomial
